@@ -1,0 +1,18 @@
+[package]
+name = "herdr-kanban"
+version = "0.1.0"
+edition = "2021"
+description = "Terminal Kanban board that links tasks to herdr tabs, persisted in SQLite"
+
+[[bin]]
+name = "herdr-kanban"
+path = "src/main.rs"
+
+[dependencies]
+ratatui = "0.29"
+crossterm = "0.28"
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+directories = "5"
