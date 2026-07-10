@@ -1,0 +1,30 @@
+# herdr プラグインマニフェスト。
+# インストール: herdr plugin install KokiKono/herdr-kanban
+# ローカル開発:  herdr plugin link .
+id = "kokikono.herdr-kanban"
+name = "herdr-kanban"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "Terminal Kanban board that links tasks to herdr tabs, persisted in SQLite"
+platforms = ["linux", "macos"]
+
+# インストール時に herdr がリリースバイナリをビルドする。
+[[build]]
+command = ["cargo", "build", "--release"]
+
+# Kanban ボードを開くペインエントリポイント。
+# 開く: herdr plugin pane open --plugin kokikono.herdr-kanban --entrypoint board
+[[panes]]
+id = "board"
+title = "Kanban"
+placement = "overlay"
+# 相対パスは PATH 解決されるため、プラグインルートからの絶対パスを sh 経由で起動する。
+command = ["sh", "-c", "exec \"$HERDR_PLUGIN_ROOT/target/release/herdr-kanban\""]
+
+# キーバインドから呼ぶためのアクション。board ペインを開く。
+# config.toml で:  key=... / type="plugin_action" / command="kokikono.herdr-kanban.open"
+[[actions]]
+id = "open"
+title = "Open Kanban board"
+contexts = ["workspace"]
+command = ["herdr", "plugin", "pane", "open", "--plugin", "kokikono.herdr-kanban", "--entrypoint", "board"]

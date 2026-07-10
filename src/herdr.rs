@@ -18,20 +18,27 @@ pub struct Herdr {
     pub workspace_id: Option<String>,
     /// herdr 内で起動しているか（HERDR_ENV=1）。
     pub available: bool,
+    /// 呼び出す herdr バイナリ。プラグイン実行時は HERDR_BIN_PATH が渡される。
+    bin: String,
 }
 
 impl Herdr {
     pub fn from_env() -> Herdr {
         let available = std::env::var("HERDR_ENV").as_deref() == Ok("1");
         let workspace_id = std::env::var("HERDR_WORKSPACE_ID").ok();
+        let bin = std::env::var("HERDR_BIN_PATH")
+            .ok()
+            .filter(|s| !s.is_empty())
+            .unwrap_or_else(|| "herdr".to_string());
         Herdr {
             workspace_id,
             available,
+            bin,
         }
     }
 
     fn run(&self, args: &[&str]) -> Result<Value> {
-        let output = Command::new("herdr")
+        let output = Command::new(&self.bin)
             .args(args)
             .output()
             .context("failed to spawn `herdr` (PATH に見つからない可能性)")?;
@@ -101,7 +108,7 @@ impl Herdr {
 
     /// タブがまだ存在するか。`tab get` が成功すれば真。
     pub fn tab_exists(&self, tab_id: &str) -> bool {
-        Command::new("herdr")
+        Command::new(&self.bin)
             .args(["tab", "get", tab_id])
             .output()
             .map(|o| o.status.success())

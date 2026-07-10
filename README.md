@@ -4,8 +4,38 @@ herdr のタブと連携する、ターミナルネイティブな Kanban ボー
 タスクは SQLite に永続化され、タスクを「IN PROGRESS」に動かすと
 対応する herdr タブが自動生成されます。
 
-herdr には正式なプラグイン API はないため、本ツールは herdr が公開する
-ローカル unix socket（`herdr` CLI 経由）を叩いて動作する外部アプリです。
+herdr プラグイン（v1）として配布でき、`herdr` CLI 経由でタブを操作します。
+
+## herdr プラグインとして導入（推奨）
+
+herdr 0.7.0 以降で、GitHub から直接インストールできます。
+
+```bash
+herdr plugin install KokiKono/herdr-kanban   # 初回は cargo build --release が走る
+```
+
+ボードを開く:
+
+```bash
+herdr plugin pane open --plugin kokikono.herdr-kanban --entrypoint board
+```
+
+キーに割り当てたい場合は `~/.config/herdr/config.toml` に追記（プラグインの
+`open` アクションを呼ぶ。インストール先パスに依存しないので安定）:
+
+```toml
+[[keys.command]]
+key = "prefix+shift+k"   # Ctrl+B → Shift+K
+type = "plugin_action"
+command = "kokikono.herdr-kanban.open"
+description = "open kanban board"
+```
+
+ローカル開発時はクローンしたディレクトリを直接リンク:
+
+```bash
+herdr plugin link .
+```
 
 ## 特徴
 
