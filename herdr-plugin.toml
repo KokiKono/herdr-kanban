@@ -9,8 +9,9 @@ description = "Terminal Kanban board that links tasks to herdr tabs, persisted i
 platforms = ["linux", "macos"]
 
 # インストール時に herdr がリリースバイナリをビルドする。
+# rustup 導入環境では cargo が PATH 外(~/.cargo/bin)のことがあるため env を読み込む。
 [[build]]
-command = ["cargo", "build", "--release"]
+command = ["sh", "-c", "if [ -f \"$HOME/.cargo/env\" ]; then . \"$HOME/.cargo/env\"; fi; cargo build --release"]
 
 # Kanban ボードを開くペインエントリポイント。
 # 開く: herdr plugin pane open --plugin kokikono.herdr-kanban --entrypoint board

@@ -9,6 +9,8 @@ herdr プラグイン（v1）として配布でき、`herdr` CLI 経由でタブ
 ## herdr プラグインとして導入（推奨）
 
 herdr 0.7.0 以降で、GitHub から直接インストールできます。
+インストール時に Rust ツールチェーン（`cargo`）でビルドするため、事前に
+[rustup](https://rustup.rs/) 等で Rust を入れておいてください。
 
 ```bash
 herdr plugin install KokiKono/herdr-kanban   # 初回は cargo build --release が走る
