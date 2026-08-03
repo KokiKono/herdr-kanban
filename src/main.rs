@@ -93,6 +93,8 @@ fn run_loop(
 }
 
 fn handle_normal(app: &mut App, code: KeyCode, mods: KeyModifiers) -> Result<()> {
+    // 前回の操作結果メッセージは次の操作で消し、必要ならこの match 内で上書きする。
+    app.status.clear();
     match code {
         KeyCode::Char('q') => app.should_quit = true,
         KeyCode::Char('j') | KeyCode::Down => app.move_selection_down(),
